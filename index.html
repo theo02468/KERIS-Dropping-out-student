@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고등학교 학업중단 현황</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<!--
+  학업중단 대시보드 (HTML · CSS · JS 분리본)
+  ① 전체 현황: 필터·선택 조건·KPI·핵심 요약·사유 구성·연도별 추이·시·군별/학교별 현황
+  ② 지역·학교 상세: 학교 목록·주요 요인 카드·주요 요인과 학업중단율의 관계·출결 상세 창
+  상세 창(출결·학교폭력·상담) · 엑셀 다운로드 · ⓘ 안내 상자
+  실행: python run.py --serve-only  →  http://127.0.0.1:8000/
+  파일: js/calc.js(계산) → js/api.js(데이터 받기 · API.call) → js/mock-api.js(로컬 가짜 API) → js/charts.js(그리기 도우미) → js/dashboard.js(화면 동작 · API 응답만 사용)
+-->
+<div class="top-strip"></div>
+<header class="top"><div class="top-in"><span class="top-title">고등학교 학업중단 현황</span></div></header>
+
+<div id="loading" class="loading">데이터를 불러오는 중입니다…</div>
+
+<main id="app" class="wrap" hidden>
+  <div class="bar">
+    <div class="bar-r1">
+      <div id="tabs" class="tabs"></div>
+      <div id="filters" class="filters"></div>
+    </div>
+    <div class="bar-r2">
+      <div id="chips" class="chips"></div>
+      <div class="bar-side">
+        <span class="scope">적용 범위<span id="scope-info"></span></span>
+        <button type="button" id="reset" class="btn-reset">필터 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nosch" class="nosch" hidden></div>
+  <div id="kpis" class="kpi-grid"></div>
+
+  <!-- ① 전체 현황 -->
+  <div id="ov" class="ov">
+    <section id="donut" class="card c-donut" data-screen-label="학업중단 사유 구성 비율"></section>
+    <section class="card c-trend" data-screen-label="연도별 학업중단 추이">
+      <div id="trend-head"></div>
+      <div id="trend-chart" class="trend-chart"></div>
+      <div id="trend-leg" class="legend"></div>
+    </section>
+    <section id="carto" class="card c-carto" data-screen-label="시·군별 / 학교별 현황"></section>
+  </div>
+
+  <!-- ② 지역·학교 상세 (학교별 목록은 위 carto 카드를 이 안으로 옮겨 씀) -->
+  <div id="dt" class="dt" hidden>
+    <section id="profile" class="card dt-profile" data-screen-label="학업중단 주요 요인 현황"></section>
+    <section id="uni" class="card dt-uni" data-screen-label="주요 요인과 학업중단율의 관계"></section>
+  </div>
+</main>
+
+<div id="panel"></div>
+<footer class="foot"><div class="foot-in">경기도교육청 · 고등학교 학업중단 현황 표준분석 대시보드</div></footer>
+
+<script src="js/calc.js"></script>
+<script src="js/api.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
